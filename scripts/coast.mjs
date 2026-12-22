@@ -1,4 +1,4 @@
-// 在 Node.js 中运行 node scripts/coast.mjs，生成独立的动态 SVG。无需安装依赖。
+// 在仓库根目录运行 node scripts/coast.mjs，生成首页的昼夜海岸横幅。无需安装依赖。
 import { writeFileSync } from 'node:fs'
 
 const W=480, H=166
@@ -28,6 +28,7 @@ function oval(x,y,w,h,c){
     box(x-k,y+j,k*2+1,1,c)
   }
 }
+// 将同色像素连成闭合色块，缩到手机宽度时，天空不会出现细线。
 function paths(){
   const runs=new Map()
   for(let y=0;y<H;y++){
@@ -35,7 +36,7 @@ function paths(){
       const c=pixels[y][x]
       let end=x+1
       while(end<W&&pixels[y][end]===c)end++
-      if(c)runs.set(c,(runs.get(c)||'')+'M'+x+' '+y+'h'+(end-x))
+      if(c)runs.set(c,(runs.get(c)||'')+'M'+x+' '+y+'h'+(end-x)+'v1H'+x+'Z')
       x=end
     }
   }
@@ -48,19 +49,19 @@ function add(name,attr=''){
 const white=color('fffef2','e0f4ff'),light=color('fff2c0','ffdd88'),ink=color('163658','101934')
 const seaInk=color('1d6091','233d6a')
 const clear=color('e0ffff','91e7fb')
-const jade=color('11978e','1e536c')
+const jade=color('178885','1e536c')
 const cloud=[
-  color('6db3ea','414985'),color('92cbf5','5b5692'),color('bae6fc','886199'),
+  color('84bde2','414985'),color('9fd3ec','5b5692'),color('bde1f3','886199'),
   color('e2f9ff','d77e97'),color('fffef4','ffc497')
 ]
 layer()
 for(let y=0;y<98;y++){
   const t=Math.floor(y/3)*3/97
-  box(0,y,W,1,color(ramp('1054bb','75e4ff',t),ramp('10193f','ee808f',Math.pow(t,2.4))))
+  box(0,y,W,1,color(ramp('185997','95d8ec',t),ramp('111a38','ed999b',Math.pow(t,2.4))))
 }
 add('sky')
 const star=color('fff6cc')
-for(let i=0;i<146;i++){
+for(let i=0;i<80;i++){
   const x=rand(2,W-1),y=rand(0,75)
   dot(x,y,star)
   if(i%17===0){box(x-1,y,3,1,star);box(x,y-1,1,3,star)}
@@ -97,7 +98,7 @@ for(let i=0;i<84;i++){
   const x=rand(1,W-18),y=rand(83,96)
   box(x,y,rand(2,24),1,pick(cloud.slice(2)))
 }
-for(const [x,y,l] of [[174,12,31],[191,10,16],[212,57,29],[199,59,22],[243,71,39],[4,68,12],[41,8,42],[22,10,37],[440,15,25],[462,13,14]]){
+for(const [x,y,l] of [[207,62,27],[227,60,16],[242,71,29],[4,69,12],[442,15,23],[462,13,14]]){
   box(x,y,l,1,cloud[0]);box(x+Math.round(l*.4),y-1,Math.round(l*.8),1,cloud[1])
 }
 add('clouds')
@@ -114,14 +115,14 @@ ridge([[0,78],[22,85],[30,84],[59,95],[94,98],[118,91],[130,89],[139,92],[153,85
 ridge([[0,88],[8,86],[17,88],[63,98],[135,98],[148,93],[164,91],[174,94],[199,98],[235,99],[265,96],[288,89],[322,95],[342,92],[388,85],[401,88],[459,82],[479,74]],color('418ec6','523f73'))
 for(let y=98;y<H;y++){
   const t=Math.floor((y-98)/4)*4/68
-  box(0,y,W,1,color(ramp('167fbd','24dfcb',t),ramp('273867','177598',t)))
+  box(0,y,W,1,color(ramp('247ca2','37c5c2',t),ramp('273867','177598',t)))
 }
-const wave=[color('2aacea','6f5291'),color('3edee2','33829b'),color('77f6dc','4d9caf'),color('0a8abb','142955')]
-for(let i=0;i<660;i++){
+const wave=[color('3daabe','6f5291'),color('50cccb','33829b'),color('8bdcce','4d9caf'),color('1f8fa9','142955')]
+for(let i=0;i<410;i++){
   const x=rand(0,479),y=rand(98,H)
   box(x,y,rand(1,4+Math.floor((y-98)*.19)),1,pick(wave))
 }
-for(let i=0;i<160;i++){
+for(let i=0;i<110;i++){
   const y=rand(99,165),x=rand(175,305)+rand(-40,40)
   box(x,y,rand(1,6),1,pick([clear,color('96fefa','f89793'),color('6af6df','ffcca1')]))
 }
@@ -131,7 +132,7 @@ for(const [x,y] of [[90,106],[234,103],[56,119],[306,106]]){
 }
 add('coast')
 for(let j=0;j<3;j++){
-  for(let i=0;i<30;i++){
+  for(let i=0;i<19;i++){
     const x=rand(0,474),y=rand(102,163)
     dot(x,y,white)
     if(i%3===0){box(x-2,y,5,1,white);box(x,y-1,1,3,white)}
@@ -140,7 +141,7 @@ for(let j=0;j<3;j++){
 }
 
 
-const forest=[color('103756','0c1835'),color('115467','172648'),color('137677','1a405c'),color('129470','215c6d'),color('54b855','387171'),color('a5d846','568a76'),color('e4f47a','d29774')]
+const forest=[color('103756','0c1835'),color('115467','172648'),color('137677','1a405c'),color('2a8a70','215c6d'),color('69a764','387171'),color('afca69','568a76'),color('e5e98d','d29774')]
 const rock=[color('224566','1c1b39'),color('305975','342951'),color('498299','52416b'),color('82afad','aa647b'),color('f1d2a2','f39780')]
 function bush(x,y,r,index){
   oval(x,y,r,Math.ceil(.76*r),forest[index])
@@ -182,7 +183,7 @@ for(let i=0;i<32;i++){
   bush(x,95-Math.floor(Math.sin((x-339)*.017)*28),rand(4,11),rand(1,3))
 }
 for(const [x,h] of [[383,17],[392,18],[402,11],[440,18],[446,15],[461,23],[472,29],[476,20]])tree(x,68,h)
-const red=color('e94337','ad3250'),hot=color('ff8650','ff7b4c'),deep=color('982838','6b2851')
+const red=color('e24837','ad3250'),hot=color('ff8f5e','ff7b4c'),deep=color('982838','6b2851')
 const sh=color('b3deea','60547d'),roof=color('1c4165','261e44')
 function house(x,y,w,h){
   box(x,y,w,h,white);box(x+w-5,y,5,h,sh)
@@ -290,7 +291,7 @@ box(0,117,W,1,stone[5])
 add('railing')
 
 
-for(const [x,y,s] of [[158,13,1],[241,32,2],[226,42,1],[284,17,1],[192,48,1],[261,38,1],[303,28,1]]){
+for(const [x,y,s] of [[244,42,2],[228,38,1],[280,25,1],[266,34,1],[306,20,1]]){
   for(let i=0;i<4;i++){
     const v=[2,1,0,0][i]
     box(x-i*s,y+v*s,s,s,white);box(x+i*s,y+v*s,s,s,white)
@@ -326,7 +327,7 @@ for(let side=0;side<=1;side++){
   }
 }
 add('meadow')
-// 五个像素字各 15×15 格。标题与昵称不依赖访问者的字体。
+// 手绘的五个字各占 15 × 15 格，无需加载字体。
 const letters=[
   // 努
   ['3,0 1,4 6,7','0,2 7,2','6,2 5,4 3,6 0,7','8,1 14,1 13,3 11,5 8,7','9,2 10,4 12,6 14,7','2,9 12,9 11,13 10,14 8,14','6,7 6,10 5,12 2,14'],
@@ -339,18 +340,7 @@ const letters=[
   // 雨
   ['0,1 14,1','1,14 1,4 13,4 13,14 11,14','7,1 7,14','3,7 5,8','3,10 5,11','9,7 11,8','9,10 11,11']
 ]
-const title=color('fffee9','fffde3'),shadow=color('11448e','0b1034'),edge=color('144f9a','2a2852')
-const glyphs={
-  S:'0f10100e01011e',t:'0008081e080906',u:'0000111111130d',d:'01010d1311110f',i:'04000c0404040e',
-  o:'00000e1111110e',s:'00000f100e011e',X:'11110a040a1111',a:'00000e010f110f',Y:'11110a04040404',
-  '@':'0e11151717100e',_:'0000000000001f'
-}
-function signature(x,y,c){
-  ;[...'@StudiousXiaoYu'].forEach((ch,i)=>{
-    const bits=glyphs[ch].match(/../g).map(hex=>parseInt(hex,16))
-    for(let row=0;row<7;row++)for(let col=0;col<5;col++)if(bits[row]&(16>>col))dot(x+col+i*6,y+row,c)
-  })
-}
+const title=color('fffff8','fffde3'),shadow=color('285898','162344')
 function name(x,y,c){
   letters.forEach((parts,i)=>{
     for(const part of parts){
@@ -360,142 +350,17 @@ function name(x,y,c){
         const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))
         for(let s=0;s<=n;s++){
           const px=Math.round(x0+(x1-x0)*s/n),py=Math.round(y0+(y1-y0)*s/n)
-          box(x+i*37+px*2,y+py*2,3,3,c)
+          box(x+i*40+px*2,y+py*2,3,3,c)
         }
       }
     }
   })
 }
-for(let n=1;n<=3;n++)name(25+n,24+n,shadow)
-name(25,24,title)
-add('wordmark')
-const band=color('185ca0','282549')
-box(0,1,106,10,band)
-box(1,0,104,12,band)
-signature(5,2,white)
-box(97,8,5,1,white)
-add('label','transform="translate(25 62) scale(1.66 1.22)"')
-const palette=Array.from(colors.values())
-const css=palette.map(c=>'.'+c.id+'{stroke:'+c.day+'}').join('')
-const dark=palette.filter(c=>c.day!==c.night).map(c=>'.'+c.id+'{stroke:'+c.night+'}').join('')
-const out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W*3+'" height="'+H*3+'" role="img" aria-labelledby="title desc">\n'+
-'<title id="title">努力的小雨 · StudiousXiaoYu</title>\n'+
-'<desc id="desc">海鸥掠过浪花，一列红色电车驶过灯塔下的跨海大桥。灵感来自我的短片《风经过的夏天》。</desc>\n'+
-'<style>\n'+css+'\n.night{display:none}\n@media(prefers-color-scheme:dark){.night{display:block}'+dark+'}\n'+
-  '@media(prefers-reduced-motion:no-preference){\n'+
-'.train{animation:rail 26s steps(652,end) -12.8s infinite}.birds{animation:glide 8s ease-in-out infinite alternate}.clouds{animation:drift 20s linear infinite alternate}\n'+
-'.glint{animation:twinkle 3s steps(4,end) infinite}.g1{animation-delay:-1s}.g2{animation-delay:-2s}\n'+
-  '@keyframes rail{from{transform:translateX(480px)}to{transform:translateX(-172px)}}\n'+
-  '@keyframes glide{from{transform:translate(0,0)}to{transform:translate(-14px,-4px)}}\n'+
-  '@keyframes drift{from{transform:translateX(0)}to{transform:translateX(9px)}}\n'+
-  '@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:1}}}\n</style>\n'+
-'<g fill="none" shape-rendering="crispEdges" transform="translate(0 .5)">\n'+art.join('\n')+'\n</g></svg>\n'
-writeFileSync(new URL('../assets/coast.svg',import.meta.url),out)
-
-// README 的三枚图标，使用和列车相同的像素网格。
-const paint={
-  n:color('152e50','7895ae'), d:color('295276','284265'),
-  w:color('fff9e4','fff7dc'), t:color('5bceda','70e5e5'),
-  r:red, a:hot, y:color('ffd14c','ffd873'), b:color('3887da','518dd8')
-}
-const icons={
-  cinema:[
-    '                  ',
-    '   nnnn  nnnn     ',
-    '  nwwwwnnwwwwn    ',
-    '  nwddwnnwddwn    ',
-    '  nwddwnnwddwn    ',
-    '  nwwwwnnwwwwn    ',
-    '   nnnnnnnnnn   nn',
-    '  naaaaaaaaann nwn',
-    '  nrrrrrrrrrnnwwwn',
-    '  nrwwrrrrrrndwwwn',
-    '  nrwwrrrrrrndwwwn',
-    '  nrrrrrrrrrnnwttn',
-    '  nrrrrrrrrrn nntn',
-    '  nnnnnnnnnnn   nn',
-    '      nwn         ',
-    '     ndddn        ',
-    '    nn   nn       ',
-    '                  '],
-  toolbox:[
-    '                  ',
-    '      nnnnnn      ',
-    '     nwwwwwwn     ',
-    '     nwnnnnwn     ',
-    '  nnnnnnnnnnnnnn  ',
-    ' nttttttttttttttn ',
-    ' nbbbbbbbbbbbbbbn ',
-    ' nbbbbnnnnnnbbbbn ',
-    ' nddddnyyyynddddn ',
-    ' nnnnnnyyyynnnnnn ',
-    ' nbbbbnnnnnnbbbbn ',
-    ' nbbbbbbbbbbbbbbn ',
-    ' nbbbbbbbbbbbbbbn ',
-    ' nddddddddddddddn ',
-    '  nnnnnnnnnnnnnn  ',
-    '                  ',
-    '                  ',
-    '                  '],
-  post:[
-    '                  ',
-    '          nnnnn   ',
-    '         nrrrrn   ',
-    '         nrnnnn   ',
-    '    nnnnnnrnnnn   ',
-    '   nwwwwnnrwwwwn  ',
-    '  nwttttwnrttttwn ',
-    '  nddddddnrtttttn ',
-    '  nnnnnnndttttttn ',
-    '  nwwwwwnnttttttn ',
-    '  nwwywwntbbbbbbn ',
-    '  nwywywntbbbbbbn ',
-    '  nwwwwwndddddddn ',
-    '  nnnnnnnnnnnnnn  ',
-    '        nayn      ',
-    '        nayn      ',
-    '        nnnn      ',
-    '                  ']
-}
-for (const [name,rows] of Object.entries(icons)){
-  layer()
-  rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!==' ')dot(x,y,paint[ch])}))
-  const cs=Object.values(paint).map(id=>Array.from(colors.values()).find(c=>c.id===id))
-  const rules=night=>cs.map(c=>'.'+c.id+'{stroke:'+(night?c.night:c.day)+'}').join('')
-  writeFileSync(new URL('../assets/'+name+'.svg',import.meta.url),
-    '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 18 18">'+
-    '<style>'+rules(false)+'@media(prefers-color-scheme:dark){'+rules(true)+'}</style>'+
-    '<g fill="none" transform="translate(0 .5)" shape-rendering="crispEdges">'+paths()+'</g></svg>\n')
-}
-
-// 留出透明天空，让页尾的水面和 GitHub 背景自然衔接。
-art.length=0
-layer()
-for(let i=0;i<W;i++){
-  const y=34+Math.round(1.8*Math.sin(i*.077)+Math.sin(i*.16)+1.2*Math.cos(i*.03))
-  box(i,y,1,16,cloud[2])
-  box(i,y+2,1,14,wave[1])
-  box(i,y+4,1,11,wave[0])
-  box(i,y+8,1,10,seaInk)
-}
-for(let i=0;i<245;i++){
-  const x=rand(0,479),y=rand(35,47)
-  box(x,y,rand(2,10),1,pick([white,clear,wave[1],wave[0]]))
-}
-add('ripples')
-for(let i=0;i<26;i++){
-  const x=rand(5,474),y=rand(32,44)
-  box(x-2,y,5,1,white)
-  box(x,y-1,1,3,white)
-}
-add('foam')
-for(const [x,y] of [[59,23],[78,19],[96,26],[397,15],[408,20],[307,24]]){
-  for(let i=0;i<4;i++){
-    const v=[2,1,0,0][i]
-    dot(x-i,y+v,seaInk);dot(x+i,y+v,seaInk)
-  }
-}
-add('terns')
+name(1,1,shadow)
+name(1,2,shadow)
+name(0,0,title)
+add('wordmark','transform="translate(30 28) scale(.91)"')
+// 纸船放在右侧桥拱的水面中央，关闭动画时也保留构图。
 const fur=color('9c532d','a75c45'),gold=color('e89c4b','dc804a'),cream=color('ffe5ab','ffdda0')
 const body=color('542c30','421f3c'),ear=color('fc8970','f78b6f')
 const pupil=color('251b2a')
@@ -532,12 +397,20 @@ for(const x of [233,247]){
   oval(x,27,3,2,body);oval(x,26,2,2,gold)
 }
 box(219,39,42,1,clear);box(230,40,20,1,white)
-add('otter')
-const footer=Array.from(colors.values()).filter(c=>art.some(p=>p.includes('"'+c.id+'"')))
-const stroke=mode=>footer.map(c=>'.'+c.id+'{stroke:'+c[mode]+'}').join('')
-writeFileSync(new URL('../assets/otter.svg',import.meta.url),
-  '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="144" viewBox="0 0 480 48" role="img" aria-label="坐纸船的小水獭">\n'+
-  '<style>'+stroke('day')+'@media(prefers-color-scheme:dark){'+stroke('night')+'}\n'+
-  '@media(prefers-reduced-motion:no-preference){.otter{animation:boat 3s ease-in-out infinite alternate}.foam{animation:light 2s ease-in-out infinite alternate}'+
-  '@keyframes boat{from{transform:translate(-3px,-1px)}to{transform:translate(3px,1px)}}@keyframes light{from{opacity:.1}to{opacity:1}}}</style>\n'+
-  '<g fill="none" shape-rendering="crispEdges" transform="translate(0 .5)">'+art.join('\n')+'</g></svg>\n')
+add('otter','transform="translate(147 133) scale(.65)"')
+const palette=Array.from(colors.values())
+const css=palette.map(c=>'.'+c.id+'{fill:'+c.day+'}').join('')
+const dark=palette.filter(c=>c.day!==c.night).map(c=>'.'+c.id+'{fill:'+c.night+'}').join('')
+const out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W*3+'" height="'+H*3+'" role="img" aria-labelledby="title desc">\n'+
+'<title id="title">努力的小雨（StudiousXiaoYu）</title>\n'+
+'<desc id="desc">海鸥掠过浪花，红色电车驶过灯塔下的跨海大桥，水獭在桥下乘着纸船。灵感来自我的短片《风经过的夏天》。</desc>\n'+
+'<style>\n'+css+'\n.night{display:none}\n@media(prefers-color-scheme:dark){.night{display:block}'+dark+'}\n'+
+  '@media(prefers-reduced-motion:no-preference){\n'+
+'.otter{animation:sail 4s ease-in-out infinite alternate}@keyframes sail{from{transform:translate(147px,133px) scale(.65)}to{transform:translate(150px,132px) scale(.65)}}.train{animation:rail 34s steps(652,end) -16.5s infinite}.birds{animation:glide 8s ease-in-out infinite alternate}.clouds{animation:drift 20s linear infinite alternate}\n'+
+'.glint{animation:twinkle 5s steps(6,end) infinite}.g1{animation-delay:-1s}.g2{animation-delay:-2s}\n'+
+  '@keyframes rail{from{transform:translateX(480px)}to{transform:translateX(-172px)}}\n'+
+  '@keyframes glide{from{transform:translate(0,0)}to{transform:translate(-14px,-4px)}}\n'+
+  '@keyframes drift{from{transform:translateX(0)}to{transform:translateX(9px)}}\n'+
+  '@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:1}}}\n</style>\n'+
+'<g fill="none" shape-rendering="crispEdges">\n'+art.join('\n')+'\n</g></svg>\n'
+writeFileSync(new URL('../assets/coast.svg',import.meta.url),out)
