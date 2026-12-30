@@ -6,4 +6,4 @@
   <a href="https://ait-community.github.io/code-to-video/">作品展厅</a>　　<a href="https://github.com/StudiousXiaoYu/xiaoyu-studio-public">小雨工作室</a>　　<a href="https://github.com/AIT-Community">AIT 社区</a>
 </p>
 
-<p align="center"><sub>公众号「小雨AI验货局」　/　AI 代充咨询</sub></p>
+<p align="center"><sub>公众号「小雨AI验货局」 / AI 代充咨询　微&#8288;信&nbsp;<code>StudiousXiaoYu</code></sub></p>
